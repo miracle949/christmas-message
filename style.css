@@ -1,0 +1,83 @@
+@font-face {
+    font-family: 'Poppins';
+    src: url('Poppins/Poppins-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Goblin One';
+    src: url('./Goblin_One/GoblinOne-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    background: url('images/bg-message2.jpg') center / cover no-repeat;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container main .robot {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px;
+}
+
+/* White cloud behind the text */
+.container main .robot h2 {
+    font-family: "Goblin One", serif;
+    font-weight: 400;
+    text-align: center;
+    /* font-size: clamp(18px, 2.2vw, 30px); */
+    font-size: 28px;
+    line-height: 1.5;
+    color: #4A2410;
+    min-width: 9em;
+    padding: 1.8em 3em 1.5em;
+    position: relative;
+    margin-bottom: 45px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 -20 840 240' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M90 170 A62 62 0 0 1 90 60 A55 55 0 0 1 190 50 A75 75 0 0 1 320 38 A85 85 0 0 1 470 42 A75 75 0 0 1 610 36 A62 62 0 0 1 720 48 A52 52 0 0 1 810 62 A62 62 0 0 1 810 170 A75 75 0 0 1 700 182 A90 90 0 0 1 570 186 A95 95 0 0 1 430 182 A95 95 0 0 1 290 188 A75 75 0 0 1 180 180 A60 60 0 0 1 90 170 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    filter:
+        drop-shadow(0 5px 0 #EBC57A) drop-shadow(0 8px 8px rgba(74, 36, 16, 0.25));
+}
+
+/* speech tail pointing to BonBon */
+.container main .robot h2::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 20px);
+    left: 50%;
+    width: 44px;
+    height: 50px;
+    background: #FFFFFF;
+    clip-path: polygon(0 0, 100% 0, 55% 100%);
+    transform: translateX(-50%);
+}
+
+.container main .robot img {
+    width: 300px;
+    height: 300px;
+}
+
+@media only screen and (max-width: 501px) {
+    .container {
+        background-image: url('images/bg-message-cp-3.jpg');
+    }
+
+    .container main .robot h2 {
+        font-size: 27px;
+    }
+}
