@@ -36,34 +36,32 @@
     padding: 0 16px;
 }
 
-/* White cloud behind the text */
+/* Torn paper note behind the text */
 .container main .robot h2 {
     font-family: "Goblin One", serif;
     font-weight: 400;
     text-align: center;
-    /* font-size: clamp(18px, 2.2vw, 30px); */
     font-size: 28px;
     line-height: 1.5;
     color: #4A2410;
     min-width: 9em;
-    padding: 1.8em 3em 1.5em;
+    padding: 1.6em 2.4em;
     position: relative;
-    margin-bottom: 45px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 -20 840 240' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M90 170 A62 62 0 0 1 90 60 A55 55 0 0 1 190 50 A75 75 0 0 1 320 38 A85 85 0 0 1 470 42 A75 75 0 0 1 610 36 A62 62 0 0 1 720 48 A52 52 0 0 1 810 62 A62 62 0 0 1 810 170 A75 75 0 0 1 700 182 A90 90 0 0 1 570 186 A95 95 0 0 1 430 182 A95 95 0 0 1 290 188 A75 75 0 0 1 180 180 A60 60 0 0 1 90 170 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    filter:
-        drop-shadow(0 5px 0 #EBC57A) drop-shadow(0 8px 8px rgba(74, 36, 16, 0.25));
+    margin-bottom: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 616 196' preserveAspectRatio='none'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .22 0'/%3E%3CfeComposite in2='SourceAlpha' operator='in'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Cpath filter='url%28%23g%29' fill='%23F6ECDC' d='M7 5 L27 5 L44 7 L58 8 L76 7 L95 5 L115 11 L131 6 L153 12 L171 7 L192 4 L209 6 L221 5 L240 11 L257 9 L279 7 L296 5 L310 6 L333 7 L349 9 L368 6 L388 10 L402 9 L422 11 L442 6 L462 5 L475 10 L491 8 L508 9 L532 9 L551 7 L568 9 L585 8 L595 26 L592 37 L588 52 L593 68 L595 76 L591 93 L588 106 L589 117 L588 136 L589 146 L591 165 L589 172 L574 175 L559 175 L536 171 L519 175 L506 169 L481 170 L464 172 L449 170 L426 171 L411 173 L398 174 L376 173 L359 168 L343 174 L325 174 L303 171 L283 173 L264 169 L248 169 L231 168 L210 169 L193 171 L174 175 L161 169 L140 171 L123 169 L109 176 L88 172 L67 169 L51 170 L37 169 L12 176 L8 155 L8 140 L8 134 L11 118 L6 101 L5 90 L8 76 L7 58 L10 50 L11 34 L11 20 Z'/%3E%3Cpath d='M7 5 L27 5 L44 7 L58 8 L76 7 L95 5 L115 11 L131 6 L153 12 L171 7 L192 4 L209 6 L221 5 L240 11 L257 9 L279 7 L296 5 L310 6 L333 7 L349 9 L368 6 L388 10 L402 9 L422 11 L442 6 L462 5 L475 10 L491 8 L508 9 L532 9 L551 7 L568 9 L585 8 L595 26 L592 37 L588 52 L593 68 L595 76 L591 93 L588 106 L589 117 L588 136 L589 146 L591 165 L589 172 L574 175 L559 175 L536 171 L519 175 L506 169 L481 170 L464 172 L449 170 L426 171 L411 173 L398 174 L376 173 L359 168 L343 174 L325 174 L303 171 L283 173 L264 169 L248 169 L231 168 L210 169 L193 171 L174 175 L161 169 L140 171 L123 169 L109 176 L88 172 L67 169 L51 170 L37 169 L12 176 L8 155 L8 140 L8 134 L11 118 L6 101 L5 90 L8 76 L7 58 L10 50 L11 34 L11 20 Z' fill='none' stroke='%234A2410' stroke-width='9' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M7 5 L27 5 L44 7 L58 8 L76 7 L95 5 L115 11 L131 6 L153 12 L171 7 L192 4 L209 6 L221 5 L240 11 L257 9 L279 7 L296 5 L310 6 L333 7 L349 9 L368 6 L388 10 L402 9 L422 11 L442 6 L462 5 L475 10 L491 8 L508 9 L532 9 L551 7 L568 9 L585 8 L595 26 L592 37 L588 52 L593 68 L595 76 L591 93 L588 106 L589 117 L588 136 L589 146 L591 165 L589 172 L574 175 L559 175 L536 171 L519 175 L506 169 L481 170 L464 172 L449 170 L426 171 L411 173 L398 174 L376 173 L359 168 L343 174 L325 174 L303 171 L283 173 L264 169 L248 169 L231 168 L210 169 L193 171 L174 175 L161 169 L140 171 L123 169 L109 176 L88 172 L67 169 L51 170 L37 169 L12 176 L8 155 L8 140 L8 134 L11 118 L6 101 L5 90 L8 76 L7 58 L10 50 L11 34 L11 20 Z' fill='none' stroke='%23D9A03F' stroke-width='5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: rotate(-1deg);
+    filter: drop-shadow(0 6px 6px rgba(74, 36, 16, 0.3));
 }
 
-/* speech tail pointing to BonBon */
+/* paper tail pointing to BonBon */
 .container main .robot h2::after {
     content: "";
     position: absolute;
     top: calc(100% - 20px);
     left: 50%;
     width: 44px;
-    height: 50px;
-    background: #FFFFFF;
-    clip-path: polygon(0 0, 100% 0, 55% 100%);
+    height: 44px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M2 0 L42 0 L42 9 L23 40 L2 9 Z' fill='%23F4E9D7'/%3E%3Cpath d='M2 9 L23 40 L42 9' fill='none' stroke='%234A2410' stroke-width='9' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M2 9 L23 40 L42 9' fill='none' stroke='%23D9A03F' stroke-width='5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat;
     transform: translateX(-50%);
 }
 
@@ -79,5 +77,7 @@
 
     .container main .robot h2 {
         font-size: 27px;
+        /* padding: 1.6em 2em; */
+        min-width: 7em;
     }
 }
