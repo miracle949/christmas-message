@@ -19,7 +19,7 @@
             <div class="robot" id="robot" hidden>
                 <h2 id="message">Hi, I'm BonBon!</h2>
 
-                <img src="images/robot-waving2.gif" alt="BonBon the robot waving">
+                <img id="bonbon" src="images/robot-waving2.gif" alt="BonBon the robot waving">
 
                 <div class="choices" id="choices">
                     <button type="button" class="start-btn" id="yesBtn">Yes</button>
@@ -39,6 +39,18 @@
         const choices = document.getElementById('choices');
         const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
+
+        const bonbon = document.getElementById('bonbon');
+
+        // shows the sad BonBon (tries .gif first, then .png)
+        function showSadBonbon() {
+            bonbon.onerror = () => {
+                bonbon.onerror = null;
+                bonbon.src = 'images/sad-bonbon.png';
+            };
+            bonbon.src = 'images/sad-bonbon.gif';
+            bonbon.alt = 'BonBon the robot looking sad';
+        }
 
         // what BonBon says, you can change the words here
         const intro = ["Hi, I'm BonBon!", "Do you remember me?"];
@@ -89,7 +101,10 @@
         }
 
         yesBtn.addEventListener('click', () => answer(yesReply));
-        noBtn.addEventListener('click', () => answer(noReply));
+        noBtn.addEventListener('click', () => {
+            showSadBonbon();
+            answer(noReply);
+        });
 
         // after a reload, go straight to BonBon
         if (sessionStorage.getItem('started') === 'yes') {
