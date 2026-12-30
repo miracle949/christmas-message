@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Message</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -24,10 +24,17 @@
                 <div class="choices" id="choices">
                     <button type="button" class="start-btn" id="yesBtn">Yes</button>
                     <button type="button" class="start-btn" id="noBtn">No</button>
+                    <button type="button" class="start-btn" id="hugBtn" hidden>Hug</button>
+                    <button type="button" class="start-btn" id="okayBtn" hidden>I'm Okay</button>
                 </div>
             </div>
 
         </main>
+
+        <!-- big heart for the hug -->
+        <svg class="heart" id="heart" viewBox="0 0 100 90" aria-hidden="true">
+            <path d="M50 88 C20 66 2 49 2 28 C2 13 13 2 27 2 C37 2 46 8 50 17 C54 8 63 2 73 2 C87 2 98 13 98 28 C98 49 80 66 50 88 Z" />
+        </svg>
 
     </div>
 
@@ -42,19 +49,24 @@
 
         const bonbon = document.getElementById('bonbon');
 
-        // shows the sad BonBon (tries .gif first, then .png)
-        function showSadBonbon() {
+        const hugBtn = document.getElementById('hugBtn');
+        const okayBtn = document.getElementById('okayBtn');
+        const heart = document.getElementById('heart');
+
+        // changes BonBon's picture (tries .png first, then .gif)
+        function changeBonbon(name, alt) {
             bonbon.onerror = () => {
                 bonbon.onerror = null;
-                bonbon.src = 'images/sad-bonbon.png';
+                bonbon.src = `images/${name}.gif`;
             };
-            bonbon.src = 'images/sad-bonbon.gif';
-            bonbon.alt = 'BonBon the robot looking sad';
+            bonbon.src = `images/${name}.png`;
+            bonbon.alt = alt;
         }
 
         // what BonBon says, you can change the words here
         const intro = ["Hi, I'm BonBon!", "Do you remember me?"];
         const yesReply = ["Yay! You remember me!", "I miss you!", "How are you?"];
+        const okayReply = ["Yay! I'm happy you're okay!"];
         const noReply = ["Aww... I'm BonBon!", "I still miss you!", "How are you?"];
 
         const typingSpeed = 90;  // milliseconds per letter
@@ -83,13 +95,16 @@
             }
         }
 
+        // shows or hides the Yes and No buttons
         function showChoices(show) {
-            choices.style.visibility = show ? 'visible' : 'hidden';
+            yesBtn.hidden = !show;
+            noBtn.hidden = !show;
         }
 
+        // after "How are you?", the I'm Okay button appears
         function answer(reply) {
             showChoices(false);
-            say(reply);
+            say(reply, () => okayBtn.hidden = false);
         }
 
         function showRobot() {
@@ -101,9 +116,22 @@
         }
 
         yesBtn.addEventListener('click', () => answer(yesReply));
+
         noBtn.addEventListener('click', () => {
-            showSadBonbon();
+            changeBonbon('sad-bonbon', 'BonBon the robot looking sad');
+            hugBtn.hidden = false;
             answer(noReply);
+        });
+
+        hugBtn.addEventListener('click', () => {
+            hugBtn.hidden = true;
+            changeBonbon('happy-bonbon', 'BonBon the robot looking happy');
+            heart.classList.add('show');
+        });
+
+        okayBtn.addEventListener('click', () => {
+            okayBtn.hidden = true;
+            say(okayReply);
         });
 
         // after a reload, go straight to BonBon

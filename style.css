@@ -133,3 +133,33 @@
     padding: 8px 32px;
     min-width: 120px;
 }
+
+/* keeps the space, so BonBon doesn't jump when buttons hide */
+.choices {
+    min-height: 60px;
+}
+
+/* big red heart in the center */
+.heart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(70vw, 420px);
+    fill: #E3192F;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    filter: drop-shadow(0 8px 14px rgba(74, 36, 16, 0.35));
+    z-index: 10;
+}
+
+.heart.show {
+    animation: heartPop 2.5s ease-out;
+}
+
+@keyframes heartPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+    25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    40%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
