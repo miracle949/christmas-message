@@ -34,6 +34,7 @@
     justify-content: center;
     align-items: center;
     padding: 0 16px;
+    animation: appear 0.6s ease-out;
 }
 
 /* Torn paper note behind the text */
@@ -107,15 +108,12 @@
 
 /* keep hidden things hidden */
 .start-btn[hidden],
-.container main .robot[hidden] {
+.container main .robot[hidden],
+.container main .welcome[hidden] {
     display: none;
 }
 
 /* BonBon pops in */
-.container main .robot {
-    animation: appear 0.6s ease-out;
-}
-
 @keyframes appear {
     from { opacity: 0; transform: scale(0.8); }
     to { opacity: 1; transform: scale(1); }
@@ -125,18 +123,13 @@
 .choices {
     display: flex;
     gap: 40px;
-    margin-top: 10px;
 }
 
 .choices .start-btn {
     font-size: 20px;
     padding: 8px 32px;
     min-width: 120px;
-}
-
-/* keeps the space, so BonBon doesn't jump when buttons hide */
-.choices {
-    min-height: 60px;
+    margin-top: 10px;  /* space only when a button is showing */
 }
 
 /* big red heart in the center */
@@ -144,7 +137,7 @@
     position: fixed;
     top: 50%;
     left: 50%;
-    width: min(70vw, 420px);
+    width: min(40vw, 180px);
     fill: #E3192F;
     opacity: 0;
     pointer-events: none;
@@ -162,4 +155,68 @@
     25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
     40%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* Start page: title, logo, button */
+.container main .welcome {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px;
+    text-align: center;
+    animation: appear 0.6s ease-out;
+}
+
+.container main .welcome[hidden] {
+    display: none;
+}
+
+/* game title */
+.welcome .title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Goblin One", serif;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.welcome .title-name {
+    font-family: inherit;
+    font-size: min(15vw, 11vh, 96px);
+    color: #F2B84B;
+    -webkit-text-stroke: 10px #4A2410;
+    paint-order: stroke fill;
+    text-shadow: 0 7px 0 #4A2410;
+}
+
+/* red Christmas ribbon under the name */
+.welcome .title-tag {
+    font-family: inherit;
+    font-size: clamp(15px, 4.5vw, 26px);
+    color: #FFF8EA;
+    background: #B3261E;
+    padding: 8px 34px;
+    margin-top: 6px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%);
+    transform: rotate(-2deg);
+}
+
+.container main .welcome .logo {
+    width: min(62vw, 34vh, 260px);
+    height: auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .container main .welcome .logo {
+        animation: none;
+    }
 }

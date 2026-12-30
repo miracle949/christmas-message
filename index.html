@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Message</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -14,7 +14,16 @@
 
         <main>
 
-            <button type="button" class="start-btn" id="startBtn">Start</button>
+            <div class="welcome" id="welcome">
+                <h1 class="title">
+                    <span class="title-name">BonBon</span>
+                    <span class="title-tag">Christmas Message</span>
+                </h1>
+
+                <img class="logo" src="images/logo-bonbon.png" alt="BonBon logo">
+
+                <button type="button" class="start-btn" id="startBtn">Start</button>
+            </div>
 
             <div class="robot" id="robot" hidden>
                 <h2 id="message">Hi, I'm BonBon!</h2>
@@ -33,7 +42,8 @@
 
         <!-- big heart for the hug -->
         <svg class="heart" id="heart" viewBox="0 0 100 90" aria-hidden="true">
-            <path d="M50 88 C20 66 2 49 2 28 C2 13 13 2 27 2 C37 2 46 8 50 17 C54 8 63 2 73 2 C87 2 98 13 98 28 C98 49 80 66 50 88 Z" />
+            <path
+                d="M50 88 C20 66 2 49 2 28 C2 13 13 2 27 2 C37 2 46 8 50 17 C54 8 63 2 73 2 C87 2 98 13 98 28 C98 49 80 66 50 88 Z" />
         </svg>
 
     </div>
@@ -41,6 +51,7 @@
     <script>
         const startBtn = document.getElementById('startBtn');
         const robot = document.getElementById('robot');
+        const welcome = document.getElementById('welcome');
 
         const message = document.getElementById('message');
         const choices = document.getElementById('choices');
@@ -67,7 +78,11 @@
         const intro = ["Hi, I'm BonBon!", "Do you remember me?"];
         const yesReply = ["Yay! You remember me!", "I miss you!", "How are you?"];
         const okayReply = ["Yay! I'm happy you're okay!"];
-        const noReply = ["Aww... I'm BonBon!", "I still miss you!", "How are you?"];
+        const noReply = ["Aww... I'm BonBon, Your Assistant!", "I still miss you!", "How are you?"];
+
+        const hugReply = ["Thank you for the hug!", "I feel happy now!", "How are you?"];
+
+        let typingTimer;  // remembers the next step, so it can be stopped
 
         const typingSpeed = 90;  // milliseconds per letter
         const pauseTime = 1500;  // wait before the next message
@@ -87,9 +102,9 @@
             rest.textContent = text.slice(count);
 
             if (count < text.length) {
-                setTimeout(() => say(lines, done, index, count + 1), typingSpeed);
+                typingTimer = setTimeout(() => say(lines, done, index, count + 1), typingSpeed);
             } else if (index < lines.length - 1) {
-                setTimeout(() => say(lines, done, index + 1), pauseTime);
+                typingTimer = setTimeout(() => say(lines, done, index + 1), pauseTime);
             } else if (done) {
                 done();
             }
@@ -108,7 +123,7 @@
         }
 
         function showRobot() {
-            startBtn.hidden = true;
+            welcome.hidden = true;
             robot.hidden = false;
             showChoices(false);
 
@@ -125,6 +140,9 @@
 
         hugBtn.addEventListener('click', () => {
             hugBtn.hidden = true;
+            okayBtn.hidden = true;
+            clearTimeout(typingTimer);  // stop the sad message
+            say(hugReply, () => okayBtn.hidden = false);
             changeBonbon('happy-bonbon', 'BonBon the robot looking happy');
             heart.classList.add('show');
         });
@@ -135,14 +153,16 @@
         });
 
         // after a reload, go straight to BonBon
-        if (sessionStorage.getItem('started') === 'yes') {
-            showRobot();
-        }
+        // if (sessionStorage.getItem('started') === 'yes') {
+        //     showRobot();
+        // }
 
-        startBtn.addEventListener('click', () => {
-            sessionStorage.setItem('started', 'yes');
-            showRobot();
-        });
+        // startBtn.addEventListener('click', () => {
+        //     sessionStorage.setItem('started', 'yes');
+        //     showRobot();
+        // });
+
+        startBtn.addEventListener('click', showRobot);
     </script>
 
 </body>
