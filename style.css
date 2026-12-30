@@ -69,6 +69,7 @@
 .container main .robot img {
     width: 300px;
     height: 300px;
+    object-fit: contain;
 }
 
 @media only screen and (max-width: 501px) {
@@ -115,21 +116,33 @@
 
 /* BonBon pops in */
 @keyframes appear {
-    from { opacity: 0; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 /* Yes / No buttons */
 .choices {
     display: flex;
-    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 30px;
+    /* between rows, between buttons */
+    padding: 0 8px;
 }
 
 .choices .start-btn {
     font-size: 20px;
     padding: 8px 32px;
     min-width: 120px;
-    margin-top: 10px;  /* space only when a button is showing */
+    margin-top: 10px;
+    /* space only when a button is showing */
 }
 
 /* big red heart in the center */
@@ -151,10 +164,26 @@
 }
 
 @keyframes heartPop {
-    0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
-    25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-    40%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    40%,
+    80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
 }
 
 /* Start page: title, logo, button */
@@ -212,7 +241,9 @@
 }
 
 @keyframes float {
-    50% { transform: translateY(-10px); }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

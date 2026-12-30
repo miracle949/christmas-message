@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Message</title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -17,7 +17,7 @@
             <div class="welcome" id="welcome">
                 <h1 class="title">
                     <span class="title-name">BonBon</span>
-                    <span class="title-tag">Christmas Message</span>
+                    <span class="title-tag">Christmas Message!</span>
                 </h1>
 
                 <img class="logo" src="images/logo-bonbon.png" alt="BonBon logo">
@@ -35,6 +35,7 @@
                     <button type="button" class="start-btn" id="noBtn">No</button>
                     <button type="button" class="start-btn" id="hugBtn" hidden>Hug</button>
                     <button type="button" class="start-btn" id="okayBtn" hidden>I'm Okay</button>
+                    <button type="button" class="start-btn" id="notOkayBtn" hidden>Not Okay</button>
                 </div>
             </div>
 
@@ -54,7 +55,6 @@
         const welcome = document.getElementById('welcome');
 
         const message = document.getElementById('message');
-        const choices = document.getElementById('choices');
         const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
 
@@ -62,6 +62,7 @@
 
         const hugBtn = document.getElementById('hugBtn');
         const okayBtn = document.getElementById('okayBtn');
+        const notOkayBtn = document.getElementById('notOkayBtn');
         const heart = document.getElementById('heart');
 
         // changes BonBon's picture (tries .png first, then .gif)
@@ -79,10 +80,20 @@
         const yesReply = ["Yay! You remember me!", "I miss you!", "How are you?"];
         const okayReply = ["Yay! I'm happy you're okay!"];
         const noReply = ["Aww... I'm BonBon, Your Assistant!", "I still miss you!", "How are you?"];
+        const notOkayReply = [
+            "Aww... I'm sorry.",
+            "It's okay to not be okay.",
+            "You've been trying so hard.",
+            "You don't have to carry it alone.",
+            "Please talk to someone you trust.",
+            "You matter. Merry Christmas!"
+        ];
 
         const hugReply = ["Thank you for the hug!", "I feel happy now!", "How are you?"];
 
         let typingTimer;  // remembers the next step, so it can be stopped
+        let saidNo = false;
+        let hugged = false;
 
         const typingSpeed = 90;  // milliseconds per letter
         const pauseTime = 1500;  // wait before the next message
@@ -116,10 +127,16 @@
             noBtn.hidden = !show;
         }
 
-        // after "How are you?", the I'm Okay button appears
+        // shows or hides the I'm Okay and Not Okay buttons
+        function showFeelings(show) {
+            okayBtn.hidden = !show;
+            notOkayBtn.hidden = !show;
+        }
+
+        // after "How are you?", the two feeling buttons appear
         function answer(reply) {
             showChoices(false);
-            say(reply, () => okayBtn.hidden = false);
+            say(reply, () => showFeelings(true));
         }
 
         function showRobot() {
@@ -130,37 +147,46 @@
             say(intro, () => showChoices(true));
         }
 
-        yesBtn.addEventListener('click', () => answer(yesReply));
+        yesBtn.addEventListener('click', () => {
+            changeBonbon('happy-bonbon', 'BonBon the robot looking happy');
+            answer(yesReply);
+        });
 
         noBtn.addEventListener('click', () => {
+            saidNo = true;
             changeBonbon('sad-bonbon', 'BonBon the robot looking sad');
             hugBtn.hidden = false;
             answer(noReply);
         });
 
         hugBtn.addEventListener('click', () => {
+            hugged = true;
             hugBtn.hidden = true;
-            okayBtn.hidden = true;
-            clearTimeout(typingTimer);  // stop the sad message
-            say(hugReply, () => okayBtn.hidden = false);
+            showFeelings(false);
+            clearTimeout(typingTimer);  // stop the current message
+            say(hugReply, () => showFeelings(true));
             changeBonbon('happy-bonbon', 'BonBon the robot looking happy');
+
+            // restart the heart, so it can pop again
+            heart.classList.remove('show');
+            heart.getBoundingClientRect();
             heart.classList.add('show');
         });
 
         okayBtn.addEventListener('click', () => {
-            okayBtn.hidden = true;
+            showFeelings(false);
+            hugBtn.hidden = true;
             say(okayReply);
         });
 
-        // after a reload, go straight to BonBon
-        // if (sessionStorage.getItem('started') === 'yes') {
-        //     showRobot();
-        // }
+        notOkayBtn.addEventListener('click', () => {
+            showFeelings(false);
+            hugBtn.hidden = true;
+            changeBonbon('happy-bonbon', 'BonBon the robot cheering you up');
 
-        // startBtn.addEventListener('click', () => {
-        //     sessionStorage.setItem('started', 'yes');
-        //     showRobot();
-        // });
+            // Hug appears only if they clicked No and haven't hugged yet
+            say(notOkayReply, () => hugBtn.hidden = !saidNo || hugged);
+        });
 
         startBtn.addEventListener('click', showRobot);
     </script>

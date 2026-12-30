@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message</title>
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <main>
+
+            <div class="welcome" id="welcome">
+                <h1 class="title">
+                    <span class="title-name">BonBon</span>
+                    <span class="title-tag">Christmas Message</span>
+                </h1>
+
+                <img class="logo" src="images/logo-bonbon.png" alt="BonBon logo">
+
+                <button type="button" class="start-btn" id="startBtn">Start</button>
+            </div>
+
+            <div class="robot" id="robot" hidden>
+                <h2 id="message">Hi, I'm BonBon!</h2>
+
+                <img id="bonbon" src="images/robot-waving2.gif" alt="BonBon the robot waving">
+
+                <div class="choices" id="choices">
+                    <button type="button" class="start-btn" id="yesBtn">Yes</button>
+                    <button type="button" class="start-btn" id="noBtn">No</button>
+                    <button type="button" class="start-btn" id="hugBtn" hidden>Hug</button>
+                    <button type="button" class="start-btn" id="okayBtn" hidden>I'm Okay</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- big heart for the hug -->
+        <svg class="heart" id="heart" viewBox="0 0 100 90" aria-hidden="true">
+            <path
+                d="M50 88 C20 66 2 49 2 28 C2 13 13 2 27 2 C37 2 46 8 50 17 C54 8 63 2 73 2 C87 2 98 13 98 28 C98 49 80 66 50 88 Z" />
+        </svg>
+
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const robot = document.getElementById('robot');
+        const welcome = document.getElementById('welcome');
+
+        const message = document.getElementById('message');
+        const choices = document.getElementById('choices');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        const bonbon = document.getElementById('bonbon');
+
+        const hugBtn = document.getElementById('hugBtn');
+        const okayBtn = document.getElementById('okayBtn');
+        const heart = document.getElementById('heart');
+
+        // changes BonBon's picture (tries .png first, then .gif)
+        function changeBonbon(name, alt) {
+            bonbon.onerror = () => {
+                bonbon.onerror = null;
+                bonbon.src = `images/${name}.gif`;
+            };
+            bonbon.src = `images/${name}.png`;
+            bonbon.alt = alt;
+        }
+
+        // what BonBon says, you can change the words here
+        const intro = ["Hi, I'm BonBon!", "Do you remember me?"];
+        const yesReply = ["Yay! You remember me!", "I miss you!", "How are you?"];
+        const okayReply = ["Yay! I'm happy you're okay!"];
+        const noReply = ["Aww... I'm BonBon, Your Assistant!", "I still miss you!", "How are you?"];
+
+        const hugReply = ["Thank you for the hug!", "I feel happy now!", "How are you?"];
+
+        let typingTimer;  // remembers the next step, so it can be stopped
+
+        const typingSpeed = 90;  // milliseconds per letter
+        const pauseTime = 1500;  // wait before the next message
+
+        // the untyped letters stay invisible, so the paper keeps its size
+        const typed = document.createElement('span');
+        const rest = document.createElement('span');
+        typed.style.fontFamily = 'inherit';  // keeps the Goblin One font
+        rest.style.fontFamily = 'inherit';
+        rest.style.visibility = 'hidden';
+        message.replaceChildren(typed, rest);
+
+        // types each line, then runs "done" after the last one
+        function say(lines, done, index = 0, count = 0) {
+            const text = lines[index];
+            typed.textContent = text.slice(0, count);
+            rest.textContent = text.slice(count);
+
+            if (count < text.length) {
+                typingTimer = setTimeout(() => say(lines, done, index, count + 1), typingSpeed);
+            } else if (index < lines.length - 1) {
+                typingTimer = setTimeout(() => say(lines, done, index + 1), pauseTime);
+            } else if (done) {
+                done();
+            }
+        }
+
+        // shows or hides the Yes and No buttons
+        function showChoices(show) {
+            yesBtn.hidden = !show;
+            noBtn.hidden = !show;
+        }
+
+        // after "How are you?", the I'm Okay button appears
+        function answer(reply) {
+            showChoices(false);
+            say(reply, () => okayBtn.hidden = false);
+        }
+
+        function showRobot() {
+            welcome.hidden = true;
+            robot.hidden = false;
+            showChoices(false);
+
+            say(intro, () => showChoices(true));
+        }
+
+        yesBtn.addEventListener('click', () => answer(yesReply));
+
+        noBtn.addEventListener('click', () => {
+            changeBonbon('sad-bonbon', 'BonBon the robot looking sad');
+            hugBtn.hidden = false;
+            answer(noReply);
+        });
+
+        hugBtn.addEventListener('click', () => {
+            hugBtn.hidden = true;
+            okayBtn.hidden = true;
+            clearTimeout(typingTimer);  // stop the sad message
+            say(hugReply, () => okayBtn.hidden = false);
+            changeBonbon('happy-bonbon', 'BonBon the robot looking happy');
+            heart.classList.add('show');
+        });
+
+        okayBtn.addEventListener('click', () => {
+            okayBtn.hidden = true;
+            say(okayReply);
+        });
+
+        // after a reload, go straight to BonBon
+        // if (sessionStorage.getItem('started') === 'yes') {
+        //     showRobot();
+        // }
+
+        // startBtn.addEventListener('click', () => {
+        //     sessionStorage.setItem('started', 'yes');
+        //     showRobot();
+        // });
+
+        startBtn.addEventListener('click', showRobot);
+    </script>
+
+</body>
+
+</html>
