@@ -73,6 +73,7 @@
 @media only screen and (max-width: 501px) {
     .container {
         background-image: url('images/bg-message-cp-3.jpg');
+        height: 100dvh;
     }
 
     .container main .robot h2 {
