@@ -77,7 +77,58 @@
 
     .container main .robot h2 {
         font-size: 27px;
-        /* padding: 1.6em 2em; */
         min-width: 7em;
     }
+}
+
+/* Start button */
+.start-btn {
+    font-family: "Goblin One", serif;
+    font-size: 24px;
+    color: #4A2410;
+    background: #F6ECDC;
+    border: 5px solid #D9A03F;
+    outline: 2px solid #4A2410;
+    border-radius: 50px;
+    padding: 14px 44px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #4A2410;
+}
+
+.start-btn:hover {
+    background: #FFF8EA;
+}
+
+.start-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #4A2410;
+}
+
+/* keep hidden things hidden */
+.start-btn[hidden],
+.container main .robot[hidden] {
+    display: none;
+}
+
+/* BonBon pops in */
+.container main .robot {
+    animation: appear 0.6s ease-out;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Yes / No buttons */
+.choices {
+    display: flex;
+    gap: 40px;
+    margin-top: 10px;
+}
+
+.choices .start-btn {
+    font-size: 20px;
+    padding: 8px 32px;
+    min-width: 120px;
 }
