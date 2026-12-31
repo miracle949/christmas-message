@@ -79,7 +79,11 @@
         const intro = ["Hi, I'm BonBon!", "Do you remember me?"];
         const yesReply = ["Yay! You remember me!", "I miss you!", "How are you?"];
         const okayReply = ["Yay! I'm happy you're okay!"];
-        const noReply = ["Aww... I'm BonBon, Your Assistant!", "I still miss you!", "How are you?"];
+        const noReply = [
+            "Aww... I'm BonBon, Your Assistant!",
+            "I still miss you!",
+            "I'm sad you didn't recognize me."
+        ];
         const notOkayReply = [
             "Aww... I'm sorry.",
             "It's okay to not be okay.",
@@ -91,12 +95,45 @@
 
         const hugReply = ["Thank you for the hug!", "I feel happy now!", "How are you?"];
 
+        // said one per click while BonBon hasn't been hugged
+        const sadOkayLines = [
+            "You're okay? But you forgot me...",
+            "I'm still sad... Can I have a hug?",
+            "I really thought you'd know me.",
+            "Just one little hug, please?"
+        ];
+        const sadNotOkayLines = [
+            "Oh no... I'm here for you.",
+            "Let's share a hug. We both need one.",
+            "You're not alone, even if you forgot me.",
+            "Please talk to someone you trust too."
+        ];
+
+        // said when a button disappears
+        const okayGoneLines = [
+            "The I'm Okay button is gone...",
+            "You can be honest with me.",
+            "Can I have a hug?"
+        ];
+        const notOkayGoneLines = [
+            "I heard you. It's okay to not be okay.",
+            "Please talk to someone you trust.",
+            "I'm still here. Can I give you a hug?"
+        ];
+
         let typingTimer;  // remembers the next step, so it can be stopped
         let saidNo = false;
         let hugged = false;
 
         const typingSpeed = 90;  // milliseconds per letter
         const pauseTime = 1500;  // wait before the next message
+
+        // how small a button gets after each click
+        const sizes = [1, 0.8, 0.65, 0.5];
+        const clicks = new Map();  // each button counts its own clicks
+
+        okayBtn.style.transition = 'scale 0.3s';
+        notOkayBtn.style.transition = 'scale 0.3s';
 
         // the untyped letters stay invisible, so the paper keeps its size
         const typed = document.createElement('span');
@@ -133,7 +170,23 @@
             notOkayBtn.hidden = !show;
         }
 
-        // after "How are you?", the two feeling buttons appear
+        // shrinks the clicked button, then removes it when it can't get smaller
+        function shrink(button, lines, goneLines) {
+            const count = (clicks.get(button) || 0) + 1;
+            clicks.set(button, count);
+            clearTimeout(typingTimer);
+
+            if (count >= sizes.length) {
+                button.hidden = true;
+                say(goneLines);
+                return;
+            }
+
+            button.style.scale = sizes[count];
+            say([lines[(count - 1) % lines.length]]);
+        }
+
+        // after the last line, the two feeling buttons appear
         function answer(reply) {
             showChoices(false);
             say(reply, () => showFeelings(true));
@@ -163,6 +216,8 @@
             hugged = true;
             hugBtn.hidden = true;
             showFeelings(false);
+            okayBtn.style.scale = 1;  // back to normal size
+            notOkayBtn.style.scale = 1;
             clearTimeout(typingTimer);  // stop the current message
             say(hugReply, () => showFeelings(true));
             changeBonbon('happy-bonbon', 'BonBon the robot looking happy');
@@ -174,18 +229,22 @@
         });
 
         okayBtn.addEventListener('click', () => {
+            if (saidNo && !hugged) {
+                shrink(okayBtn, sadOkayLines, okayGoneLines);
+                return;
+            }
             showFeelings(false);
-            hugBtn.hidden = true;
             say(okayReply);
         });
 
         notOkayBtn.addEventListener('click', () => {
+            if (saidNo && !hugged) {
+                shrink(notOkayBtn, sadNotOkayLines, notOkayGoneLines);
+                return;
+            }
             showFeelings(false);
-            hugBtn.hidden = true;
             changeBonbon('happy-bonbon', 'BonBon the robot cheering you up');
-
-            // Hug appears only if they clicked No and haven't hugged yet
-            say(notOkayReply, () => hugBtn.hidden = !saidNo || hugged);
+            say(notOkayReply);
         });
 
         startBtn.addEventListener('click', showRobot);
