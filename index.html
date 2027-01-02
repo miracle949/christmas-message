@@ -82,7 +82,8 @@
         const noReply = [
             "Aww... I'm BonBon, Your Assistant!",
             "I still miss you!",
-            "I'm sad you didn't recognize me."
+            "I'm sad you didn't recognize me.",
+            "Btw, how are you?"
         ];
         const notOkayReply = [
             "Aww... I'm sorry.",
@@ -93,7 +94,7 @@
             "You matter. Merry Christmas!"
         ];
 
-        const hugReply = ["Thank you for the hug!", "I feel happy now!", "How are you?"];
+        const hugReply = ["Thank you for the hug!", "I feel happy now!", "I'm asking you again, How are you?"];
 
         // said one per click while BonBon hasn't been hugged
         const sadOkayLines = [
@@ -115,6 +116,7 @@
             "You can be honest with me.",
             "Can I have a hug?"
         ];
+
         const notOkayGoneLines = [
             "I heard you. It's okay to not be okay.",
             "Please talk to someone you trust.",
@@ -124,6 +126,7 @@
         let typingTimer;  // remembers the next step, so it can be stopped
         let saidNo = false;
         let hugged = false;
+        let askedHow = false;
 
         const typingSpeed = 90;  // milliseconds per letter
         const pauseTime = 1500;  // wait before the next message
@@ -189,7 +192,10 @@
         // after the last line, the two feeling buttons appear
         function answer(reply) {
             showChoices(false);
-            say(reply, () => showFeelings(true));
+            say(reply, () => {
+                askedHow = true;
+                showFeelings(true);
+            });
         }
 
         function showRobot() {
@@ -219,7 +225,8 @@
             okayBtn.style.scale = 1;  // back to normal size
             notOkayBtn.style.scale = 1;
             clearTimeout(typingTimer);  // stop the current message
-            say(hugReply, () => showFeelings(true));
+            const question = askedHow ? "I'm asking you again, how are you?" : "How are you?";
+            say(["Thank you for the hug!", "I feel happy now!", question], () => showFeelings(true));
             changeBonbon('happy-bonbon', 'BonBon the robot looking happy');
 
             // restart the heart, so it can pop again
